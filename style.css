@@ -298,10 +298,32 @@
             gap: 6px;
             padding: 6px 0 2px 0;
         }
-        .yume-duo img {
+        .yume-villager {
+            position: relative;
+            display: inline-block;
+            padding-bottom: 10px;
+        }
+        .yume-villager img {
             width: 96px;
             height: auto;
+            display: block;
             animation: yume-float 3.2s ease-in-out infinite;
+        }
+        .yume-villager::after {
+            content: "";
+            position: absolute;
+            left: 50%;
+            bottom: 0;
+            width: 62px;
+            height: 9px;
+            background: radial-gradient(ellipse at center, rgba(0,0,0,0.16) 0%, rgba(0,0,0,0) 70%);
+            border-radius: 50%;
+            transform: translateX(-50%);
+            animation: yume-shadow 3.2s ease-in-out infinite;
+        }
+        @keyframes yume-shadow {
+            0%, 100% { transform: translateX(-50%) scaleX(1); opacity: 1; }
+            50% { transform: translateX(-50%) scaleX(0.82); opacity: 0.65; }
         }
         @keyframes yume-float {
             0%, 100% { transform: translateY(0); }
@@ -313,5 +335,5 @@
             animation: yume-float 3.2s ease-in-out infinite;
         }
         @media (prefers-reduced-motion: reduce) {
-            .yume-duo img, .yume-heart { animation: none; }
+            .yume-villager img, .yume-villager::after, .yume-heart { animation: none; }
         }
