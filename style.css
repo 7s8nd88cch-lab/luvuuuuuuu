@@ -337,3 +337,57 @@
         @media (prefers-reduced-motion: reduce) {
             .yume-villager img, .yume-villager::after, .yume-heart { animation: none; }
         }
+
+        /* 🎂 祭壇時間軸 */
+        .altar-timeline {
+            display: flex;
+            align-items: flex-start;
+            justify-content: center;
+            gap: 8px;
+            margin-top: 18px;
+            flex-wrap: wrap;
+        }
+        .altar-line {
+            flex: 0 1 34px;
+            border-top: 1px dotted #ddd;
+            margin-top: 9px;
+        }
+        .altar-node summary {
+            font-size: 11px;
+            color: #bbb;
+            letter-spacing: 1px;
+            padding: 2px 0;
+        }
+        .altar-node summary:hover { color: #b20000; }
+        .altar-node[open] summary { color: #b20000; font-weight: bold; }
+        .altar-node img {
+            display: block;
+            width: 300px;
+            max-width: 82vw;
+            height: auto;
+            margin: 10px auto 4px auto;
+        }
+        .altar-node.future {
+            font-size: 11px;
+            color: #b20000;
+            font-weight: bold;
+            letter-spacing: 1px;
+            padding: 2px 0;
+        }
+        details.altar-node[open] {
+            flex-basis: 100%;
+            order: 10;
+            text-align: center;
+        }
+
+        .yume-days {
+            text-align: center;
+            font-size: 11px;
+            color: #bbb;
+            letter-spacing: 2px;
+            margin-bottom: 2px;
+            animation: yume-float 3.2s ease-in-out infinite;
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .yume-days { animation: none; }
+        }
