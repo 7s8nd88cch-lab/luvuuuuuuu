@@ -289,3 +289,29 @@
             content: "−";
             color: #b20000;
         }
+
+        /* 🫧 YUME LOG 漂浮小村民（一起浮） */
+        .yume-duo {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 6px;
+            padding: 6px 0 2px 0;
+        }
+        .yume-duo img {
+            width: 96px;
+            height: auto;
+            animation: yume-float 3.2s ease-in-out infinite;
+        }
+        @keyframes yume-float {
+            0%, 100% { transform: translateY(0); }
+            50% { transform: translateY(-6px); }
+        }
+        .yume-heart {
+            color: #b20000;
+            font-size: 13px;
+            animation: yume-float 3.2s ease-in-out infinite;
+        }
+        @media (prefers-reduced-motion: reduce) {
+            .yume-duo img, .yume-heart { animation: none; }
+        }
