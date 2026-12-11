@@ -259,3 +259,33 @@
             margin: 25px 0;
         }
 
+        /* 🎐 興趣摺疊：一次只開一個（name="fandom" 原生互斥）＋平滑展開 */
+        :root {
+            interpolate-size: allow-keywords;
+        }
+        details.dropdown::details-content {
+            height: 0;
+            overflow: clip;
+            transition: height 0.35s ease, content-visibility 0.35s allow-discrete;
+        }
+        details.dropdown[open]::details-content {
+            height: auto;
+        }
+        details.dropdown summary {
+            position: relative;
+            padding-right: 14px;
+        }
+        details.dropdown summary::after {
+            content: "+";
+            position: absolute;
+            right: 0;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #ddd;
+            font-size: 11px;
+            transition: transform 0.3s ease, color 0.3s ease;
+        }
+        details.dropdown[open] summary::after {
+            content: "−";
+            color: #b20000;
+        }
